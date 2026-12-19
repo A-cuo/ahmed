@@ -3,309 +3,929 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>MAHA BUFFET | Digital Menu</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f47700">
+<title>MAHA BUFFET | Order Online</title>
 
 <style>
-*{box-sizing:border-box}
-body{
- margin:0;background:#10100f;color:#fff4e8;
- font-family:Arial,sans-serif;
+:root {
+  --orange: #ff7900;
+  --black: #090909;
+  --white: #fff;
 }
-header{
- background:#181613;padding:18px 6%;
- display:flex;justify-content:space-between;
- align-items:center;border-bottom:1px solid #44352a;
- position:sticky;top:0;
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: #0b0b0b;
+  color: white;
+  font-family: Arial, sans-serif;
 }
-.logo{font-size:25px;font-weight:bold;letter-spacing:3px}
-.logo span{color:#ff7a1a}
-button{cursor:pointer}
-.lang,.cart{
- background:#29231e;color:#fff;border:1px solid #ff7a1a;
- padding:10px 15px;border-radius:5px;
+
+button, input, textarea, select {
+  font: inherit;
 }
-.hero{
- padding:65px 7%;display:flex;align-items:center;
- justify-content:space-between;gap:25px;
- background:radial-gradient(circle at 80%,#593018,#10100f 55%);
+
+button { cursor: pointer; }
+
+.hero {
+  background: radial-gradient(ellipse at top, #3a1b05, #111, #090909);
+  padding: 25px 18px 30px;
+  text-align: center;
+  border-bottom: 1px solid #34200f;
 }
-.hero h1{font-size:clamp(42px,7vw,75px);margin:10px 0}
-.hero h1 span{color:#ff7a1a}
-.hero p{color:#bbb;line-height:1.7}
-.burger{font-size:130px}
-.orange{color:#ff7a1a}
-section{max-width:1150px;margin:auto;padding:45px 20px}
-.heading{display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap}
-.heading h2{font-size:35px}
-.search{
- padding:12px;background:#24211d;color:white;
- border:1px solid #514237;border-radius:5px;
+
+.logo {
+  width: 150px;
+  height: 150px;
+  object-fit: contain;
+  border-radius: 50%;
 }
-.categories{display:flex;gap:10px;overflow:auto;margin:15px 0 25px}
-.category{
- background:#29231e;color:white;border:1px solid #514237;
- padding:11px 17px;border-radius:30px;white-space:nowrap;
+
+.hero h1 {
+  font-size: 38px;
+  letter-spacing: 2px;
 }
-.category.active,.category:hover{
- background:#ff7a1a;color:#17100a;border-color:#ff7a1a;
+
+.hero h1 span { color: var(--orange); }
+
+.hero p { color: #ddd; }
+
+.tag {
+  display: inline-block;
+  margin-top: 10px;
+  border: 1px solid #a84c00;
+  color: #ffad62;
+  border-radius: 30px;
+  padding: 8px 15px;
 }
-.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
-.card{
- background:#1d1b18;border:1px solid #39312a;
- border-radius:10px;overflow:hidden;
+
+.wrap {
+  max-width: 1180px;
+  margin: auto;
+  padding: 22px 16px 130px;
 }
-.food-image{
- height:145px;display:grid;place-items:center;
- font-size:65px;background:linear-gradient(135deg,#593018,#211711);
+
+.toolbar {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 16px;
 }
-.details{padding:16px}
-.details h3{margin:0 0 10px}
-.details p{color:#aaa;font-size:13px;min-height:25px}
-.price{color:#ff7a1a;font-weight:bold}
-.add{
- background:#ff7a1a;color:#17100a;border:0;
- padding:10px 15px;border-radius:4px;font-weight:bold;
+
+.search {
+  flex: 1;
+  min-width: 210px;
+  background: #171717;
+  border: 1px solid #333;
+  border-radius: 13px;
+  padding: 13px;
+  color: white;
 }
-.card-bottom{display:flex;align-items:center;justify-content:space-between}
-.order{
- display:grid;grid-template-columns:1fr 1.3fr;
- gap:25px;border-top:1px solid #44352a;
+
+.lang {
+  display: flex;
+  background: #171717;
+  border-radius: 12px;
+  padding: 4px;
 }
-.basket{background:#1d1b18;padding:22px;border-radius:10px}
-.cart-item{
- display:flex;justify-content:space-between;
- align-items:center;padding:13px 0;
- border-bottom:1px solid #39312a;
+
+.lang button {
+  border: 0;
+  background: transparent;
+  color: white;
+  padding: 9px 13px;
 }
-.qty button{
- background:#39312a;color:white;border:0;
- padding:5px 10px;margin:0 4px;
+
+.lang button.active {
+  background: var(--orange);
+  color: black;
+  border-radius: 9px;
 }
-textarea{
- width:100%;background:#10100f;color:white;
- border:1px solid #514237;padding:12px;
- border-radius:5px;margin-top:10px;
+
+.categories {
+  display: flex;
+  gap: 9px;
+  overflow-x: auto;
+  padding-bottom: 17px;
 }
-.total{
- display:flex;justify-content:space-between;
- margin:22px 0;font-size:20px;font-weight:bold;
+
+.cat {
+  white-space: nowrap;
+  border: 1px solid #393939;
+  background: #171717;
+  color: white;
+  padding: 10px 15px;
+  border-radius: 30px;
 }
-.whatsapp{
- width:100%;padding:16px;background:#25d366;
- border:0;border-radius:5px;font-weight:bold;
+
+.cat.active, .cat:hover {
+  background: var(--orange);
+  color: black;
 }
-.empty{text-align:center;color:#aaa;padding:25px}
-footer{
- text-align:center;padding:35px;
- border-top:1px solid #44352a;color:#aaa;
+
+.section-title {
+  margin: 12px 0 16px;
 }
-@media(max-width:750px){
- .hero{flex-direction:column;align-items:flex-start}
- .burger{font-size:85px}
- .grid{grid-template-columns:repeat(2,1fr);gap:10px}
- .order{grid-template-columns:1fr}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(245px, 1fr));
+  gap: 15px;
 }
-@media(max-width:420px){
- .grid{grid-template-columns:1fr}
+
+.item {
+  background: linear-gradient(145deg, #1b1b1b, #111);
+  border: 1px solid #2c2c2c;
+  border-radius: 17px;
+  overflow: hidden;
+  transition: .2s;
+}
+
+.item:hover {
+  transform: translateY(-3px);
+  border-color: var(--orange);
+}
+
+.foodpic {
+  height: 125px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 64px;
+  background: radial-gradient(circle, #4b260d, #171717);
+}
+
+.itembody {
+  padding: 13px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.names {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.names h3 {
+  margin: 0;
+  font-size: 16px;
+}
+
+.arabic {
+  display: block;
+  color: #ccc;
+  font-size: 13px;
+  margin-top: 5px;
+  direction: rtl;
+}
+
+.price {
+  color: #ff9a36;
+  font-weight: bold;
+  white-space: nowrap;
+}
+
+.options {
+  display: grid;
+  gap: 8px;
+}
+
+.options label {
+  font-size: 12px;
+  color: #aaa;
+}
+
+.options select,
+.options textarea {
+  width: 100%;
+  background: #0d0d0d;
+  border: 1px solid #363636;
+  color: white;
+  border-radius: 9px;
+  padding: 9px;
+}
+
+.add {
+  border: 0;
+  border-radius: 10px;
+  padding: 12px;
+  background: linear-gradient(90deg, #ff7900, #ff9f28);
+  color: #111;
+  font-weight: bold;
+  transition: .2s;
+}
+
+.add:hover {
+  transform: scale(1.03);
+  filter: brightness(1.1);
+}
+
+.cartbar {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: #171717f5;
+  border-top: 1px solid #4b2a12;
+  padding: 12px 16px;
+}
+
+.cartbarinner {
+  max-width: 1180px;
+  margin: auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.cartinfo small {
+  display: block;
+  color: #aaa;
+  margin-top: 4px;
+}
+
+.viewcart {
+  background: var(--orange);
+  border: 0;
+  padding: 13px 20px;
+  border-radius: 12px;
+  font-weight: bold;
+}
+
+.overlay {
+  position: fixed;
+  inset: 0;
+  background: #000b;
+  z-index: 10;
+  display: none;
+  align-items: flex-end;
+  justify-content: center;
+}
+
+.overlay.show { display: flex; }
+
+.drawer {
+  background: #141414;
+  border: 1px solid #3b2a1b;
+  border-radius: 22px 22px 0 0;
+  width: min(760px, 100%);
+  max-height: 92vh;
+  overflow: auto;
+  padding: 20px;
+}
+
+.drawhead {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.close {
+  background: #292929;
+  color: white;
+  border: 0;
+  border-radius: 50%;
+  width: 36px;
+  height: 36px;
+  font-size: 20px;
+}
+
+.cartline {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 10px;
+  padding: 14px 0;
+  border-bottom: 1px solid #303030;
+}
+
+.cartline h4 { margin: 0 0 5px; }
+
+.cartline small {
+  color: #aaa;
+  line-height: 1.6;
+}
+
+.qty {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.qty button {
+  width: 29px;
+  height: 29px;
+  border: 0;
+  border-radius: 8px;
+  background: #333;
+  color: white;
+}
+
+.qty .remove {
+  background: #52251a;
+  color: #ffb39d;
+}
+
+.field { margin-top: 14px; }
+
+.field label {
+  display: block;
+  margin-bottom: 7px;
+  font-size: 13px;
+}
+
+.field input,
+.field textarea {
+  width: 100%;
+  padding: 12px;
+  background: #0b0b0b;
+  color: white;
+  border: 1px solid #383838;
+  border-radius: 10px;
+}
+
+.totals {
+  margin-top: 18px;
+  border-top: 1px solid #393939;
+  padding-top: 12px;
+}
+
+.totalrow {
+  display: flex;
+  justify-content: space-between;
+  padding: 6px 0;
+  color: #ccc;
+}
+
+.totalrow.grand {
+  font-size: 21px;
+  font-weight: bold;
+  color: #ff9a36;
+}
+
+.send {
+  width: 100%;
+  border: 0;
+  border-radius: 12px;
+  background: #20c767;
+  color: #07190d;
+  font-weight: bold;
+  padding: 16px;
+  margin-top: 15px;
+  font-size: 16px;
+}
+
+.hint {
+  color: #999;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.toast {
+  position: fixed;
+  z-index: 20;
+  left: 50%;
+  bottom: 88px;
+  transform: translate(-50%, 20px);
+  opacity: 0;
+  background: #ff8a14;
+  color: #111;
+  padding: 11px 18px;
+  border-radius: 99px;
+  font-weight: bold;
+  transition: .25s;
+  pointer-events: none;
+}
+
+.toast.show {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+footer {
+  text-align: center;
+  color: #777;
+  padding: 25px 10px 5px;
+  font-size: 12px;
+}
+
+@media(min-width:700px) {
+  .overlay { align-items: center; }
+  .drawer {
+    border-radius: 20px;
+    max-height: 88vh;
+  }
 }
 </style>
 </head>
 
 <body>
 
-<header>
- <div class="logo">MAHA <span>BUFFET</span></div>
- <div>
-  <button class="lang" onclick="changeLanguage()">العربية</button>
-  <button class="cart" onclick="document.getElementById('order').scrollIntoView()">BAG <span id="count">0</span></button>
- </div>
+<header class="hero">
+  <img class="logo" src="logo.webp" alt="MAHA BUFFET">
+  <h1>MAHA <span>BUFFET</span></h1>
+  <p>Fresh Flavours. Delicious Choices.</p>
+  <div class="tag">SANDWICH • BURGER • FRIES • JUICE</div>
 </header>
 
-<div class="hero">
- <div>
-  <p class="orange">YOUR TABLE. YOUR ORDER. YOUR WAY.</p>
-  <h1>GOOD FOOD.<br><span>GREAT MOOD.</span></h1>
-  <p>Discover your favourites and order in just a few taps.</p>
-  <a href="#menu" style="color:#ff7a1a">EXPLORE THE MENU ↓</a>
- </div>
- <div class="burger">🍔</div>
+<main class="wrap">
+
+  <div class="toolbar">
+    <input class="search" id="search"
+      placeholder="Search menu / ابحث في القائمة">
+
+    <div class="lang">
+      <button id="enBtn" class="active"
+        onclick="setLang('en')">EN</button>
+      <button id="arBtn"
+        onclick="setLang('ar')">عربي</button>
+    </div>
+  </div>
+
+  <nav class="categories" id="categories"></nav>
+
+  <div class="section-title">
+    <h2 id="sectionHeading">Our Menu</h2>
+  </div>
+
+  <div class="grid" id="menuGrid"></div>
+
+  <footer>
+    MAHA BUFFET · Airport District · Madinah<br>
+    WhatsApp: +966 55 458 6754
+  </footer>
+
+</main>
+
+<div class="cartbar">
+  <div class="cartbarinner">
+    <div class="cartinfo">
+      <strong id="barCount">0 items · SAR 0.00</strong>
+      <small id="barSub">Your delicious order starts here</small>
+    </div>
+    <button class="viewcart" onclick="openCart()">
+      View Cart →
+    </button>
+  </div>
 </div>
 
-<section id="menu">
- <div class="heading">
-  <h2>THE MENU<span class="orange">.</span></h2>
-  <input class="search" id="search" placeholder="Search menu..." oninput="renderMenu()">
- </div>
- <div class="categories" id="categories"></div>
- <div class="grid" id="products"></div>
-</section>
+<div class="overlay" id="overlay"
+  onclick="if(event.target===this)closeCart()">
 
-<section class="order" id="order">
- <div>
-  <p class="orange">ALMOST THERE</p>
-  <h2>YOUR<br><span class="orange">SELECTION.</span></h2>
-  <p style="color:#aaa;line-height:1.7">
-   Review your basket and send your order directly to MAHA BUFFET.
-  </p>
- </div>
+  <section class="drawer">
 
- <div class="basket">
-  <h3>YOUR BASKET</h3>
-  <div id="cartItems" class="empty">Your basket is empty.</div>
+    <div class="drawhead">
+      <h2>Your Order / طلبك</h2>
+      <button class="close" onclick="closeCart()">×</button>
+    </div>
 
-  <p class="orange">SPECIAL REQUEST</p>
-  <textarea id="note" rows="3" placeholder="Any notes for the kitchen?"></textarea>
+    <div id="cartItems"></div>
 
-  <div class="total">
-   <span>TOTAL</span>
-   <span class="orange" id="total">0.00 SAR</span>
-  </div>
+    <div class="field">
+      <label>Customer Name * / اسم العميل</label>
+      <input id="customer" placeholder="Enter your name">
+    </div>
 
-  <button class="whatsapp" onclick="sendOrder()">
-   SEND ORDER ON WHATSAPP ↗
-  </button>
- </div>
-</section>
+    <div class="field">
+      <label>Table Number * / رقم الطاولة</label>
+      <input id="table" placeholder="e.g. 5">
+    </div>
 
-<footer>
- <h2>MAHA <span class="orange">BUFFET</span></h2>
- <p>Airport District | Madinah</p>
- <p>0554586754</p>
- <p>GOOD FOOD. GREAT MOOD.</p>
-</footer>
+    <div class="field">
+      <label>Order Notes / ملاحظات الطلب</label>
+      <textarea id="orderNote" rows="2"
+        placeholder="Any instructions for the whole order?"></textarea>
+    </div>
+
+    <div class="totals">
+      <div class="totalrow">
+        <span>Subtotal</span>
+        <strong id="subtotal">SAR 0.00</strong>
+      </div>
+
+      <div class="totalrow">
+        <span>Additional charges</span>
+        <strong>SAR 0.00</strong>
+      </div>
+
+      <div class="totalrow grand">
+        <span>Grand Total</span>
+        <strong id="grand">SAR 0.00</strong>
+      </div>
+    </div>
+
+    <button class="send" onclick="sendWhatsApp()">
+      SEND ORDER ON WHATSAPP
+    </button>
+
+    <p class="hint">
+      Your order will open in WhatsApp with all details.
+      Please press Send in WhatsApp to submit it.
+    </p>
+
+  </section>
+</div>
+
+<div class="toast" id="toast">Added to cart ✓</div>
 
 <script>
-const PHONE="966554586754";
 
-const menu=[
- {id:1,cat:"Burgers",name:"Chicken Burger",ar:"برجر دجاج",price:9,icon:"🍔"},
- {id:2,cat:"Burgers",name:"Beef Burger",ar:"برجر لحم",price:9,icon:"🍔"},
- {id:3,cat:"Burgers",name:"Zinger Burger",ar:"برجر زنجر",price:9,icon:"🍔"},
- {id:4,cat:"Meals",name:"Chicken Burger Meal",ar:"وجبة برجر دجاج",price:13,icon:"🍔"},
- {id:5,cat:"Meals",name:"Zinger Burger Meal",ar:"وجبة برجر زنجر",price:13,icon:"🍔"},
- {id:6,cat:"Meals",name:"Beef Burger Meal",ar:"وجبة برجر لحم",price:13,icon:"🍔"},
- {id:7,cat:"Fries",name:"Small Fries",ar:"بطاطس صغيرة",price:5,icon:"🍟"},
- {id:8,cat:"Fries",name:"Large Fries",ar:"بطاطس كبيرة",price:10,icon:"🍟"},
- {id:9,cat:"Juices",name:"Cocktail Juice",ar:"عصير كوكتيل",price:3,icon:"🥤"},
- {id:10,cat:"Juices",name:"Mango Juice",ar:"عصير مانجو",price:3,icon:"🥭"},
- {id:11,cat:"Drinks",name:"Kinza",ar:"كنزا",price:2,icon:"🥤"}
+// ===============================
+// MAHA BUFFET MENU
+// ===============================
+
+const menu = [
+
+['Burgers','🍔',[
+['Zinger Burger','زنجر برجر',9,'🍔'],
+['Chicken Burger','برجر دجاج',9,'🍔'],
+['Beef Burger','برجر لحم',10,'🍔'],
+['Fresh Beef Burger','برجر لحم طازج',11,'🍔']
+]],
+
+['Sandwiches','🥪',[
+['Club Zinger','كلوب زنجر',11,'🥪'],
+['Club Sandwich','كلوب ساندويتش',11,'🥪'],
+['Zinger Tortilla','تورتيلا زنجر',9,'🌯'],
+['Nugget Sandwich','ساندويتش ناجتس',7,'🥪'],
+['Chicken Sandwich','ساندويتش دجاج',7,'🥪'],
+['Egg Sandwich','ساندويتش بيض',4,'🥪'],
+['Liver Sandwich','ساندويتش كبدة',5,'🥪']
+]],
+
+['Meals','🍟',[
+['Zinger Meal','وجبة زنجر',14,'🍔'],
+['Chicken Meal','وجبة دجاج',14,'🍔'],
+['Beef Meal','وجبة لحم',15,'🍔'],
+['Fresh Beef Meal','وجبة لحم طازج',16,'🍔'],
+['Club Zinger Meal','وجبة كلوب زنجر',16,'🥪'],
+['Club Sandwich Meal','وجبة كلوب ساندويتش',16,'🥪'],
+['Nugget Meal 10pcs','وجبة ناجتس 10 قطع',17,'🍗'],
+['Zinger Tortilla Meal','وجبة تورتيلا زنجر',14,'🌯']
+]],
+
+['Fries','🍟',[
+['Small Fries','بطاطس صغيرة',5,'🍟'],
+['Big Fries','بطاطس كبيرة',10,'🍟'],
+['Pizza Fries','بطاطس بيتزا',15,'🍟'],
+['Cheesy Fries','بطاطس بالجبنة',13,'🧀'],
+['BBQ Fries','بطاطس باربكيو',15,'🍟'],
+['Zinger Cheesy Fries','بطاطس زنجر بالجبنة',18,'🍟']
+]],
+
+['Drinks','🥤',[
+['Kinza Cola','كنزا كولا',2,'🥤'],
+['Jimi Cola','جيمي كولا',1.5,'🥤'],
+['Jimi Citrus','جيمي حمضيات',1.5,'🥤'],
+['Jimi Orange','جيمي برتقال',1.5,'🥤'],
+['Rabie Juice','عصير ربيع',2,'🧃'],
+['Tea','شاي',1.5,'☕'],
+['Zarqa Water','مياه زرقاء',0.5,'💧']
+]]
+
 ];
 
-let cart={};
-let category="All";
-let arabic=false;
+let active = 'All';
+let lang = 'en';
+let cart = [];
 
-function renderCategories(){
- const cats=["All","Burgers","Meals","Fries","Juices","Drinks"];
- document.getElementById("categories").innerHTML=cats.map(c=>
- `<button class="category ${category===c?'active':''}"
- onclick="category='${c}';renderCategories();renderMenu()">${c}</button>`
- ).join("");
+const $ = id => document.getElementById(id);
+const money = n => 'SAR ' + Number(n).toFixed(2);
+
+// LANGUAGE
+
+function setLang(v) {
+  lang = v;
+  $('enBtn').classList.toggle('active',v==='en');
+  $('arBtn').classList.toggle('active',v==='ar');
+  renderMenu();
 }
 
-function renderMenu(){
- const search=document.getElementById("search").value.toLowerCase();
- const filtered=menu.filter(p=>
- (category==="All"||p.cat===category)&&
- (p.name.toLowerCase().includes(search)||p.ar.includes(search))
- );
+// GET MENU ITEMS
 
- document.getElementById("products").innerHTML=filtered.map(p=>`
- <div class="card">
-  <div class="food-image">${p.icon}</div>
-  <div class="details">
-   <h3>${arabic?p.ar:p.name}</h3>
-   <p>Fresh and delicious</p>
-   <div class="card-bottom">
-    <span class="price">${p.price.toFixed(2)} SAR</span>
-    <button class="add" onclick="add(${p.id})">ADD +</button>
-   </div>
-  </div>
- </div>
- `).join("")||'<div class="empty">No items found.</div>';
+function allItems() {
+  return menu.flatMap(c =>
+    c[2].map((x,i) => ({
+      ...x,
+      cat:c[0],
+      id:c[0]+'-'+i
+    }))
+  );
 }
 
-function add(id){
- cart[id]=(cart[id]||0)+1;
- renderCart();
+// CATEGORY BUTTONS
+
+function renderCats() {
+  let cats = ['All',...menu.map(x=>x[0])];
+
+  $('categories').innerHTML = cats.map(c => `
+    <button class="cat ${active===c?'active':''}"
+      onclick="active='${c}';renderCats();renderMenu()">
+      ${c==='All'?'All Items':c}
+    </button>
+  `).join('');
 }
 
-function changeQty(id,amount){
- cart[id]=(cart[id]||0)+amount;
- if(cart[id]<=0)delete cart[id];
- renderCart();
+// DISPLAY MENU
+
+function renderMenu() {
+
+  let q = $('search').value.toLowerCase();
+
+  let items = allItems().filter(x =>
+    (active==='All'||x.cat===active) &&
+    (x[0].toLowerCase().includes(q) ||
+     x[1].includes(q) ||
+     x.cat.toLowerCase().includes(q))
+  );
+
+  $('sectionHeading').textContent =
+    active==='All'
+    ? (lang==='en'?'Our Menu':'قائمتنا')
+    : active;
+
+  $('menuGrid').innerHTML = items.length
+    ? items.map(x => `
+
+    <article class="item">
+
+      <div class="foodpic">${x[3]}</div>
+
+      <div class="itembody">
+
+        <div class="names">
+          <div>
+            <h3>${x[0]}</h3>
+            <span class="arabic">${x[1]}</span>
+          </div>
+
+          <div class="price">${money(x[2])}</div>
+        </div>
+
+        <div class="options">
+
+          <div>
+            <label>Spice preference / درجة الحرارة</label>
+            <select id="sp-${x.id}">
+              <option value="Not Spicy">Not Spicy / غير حار</option>
+              <option value="Spicy">Spicy / حار 🌶️</option>
+            </select>
+          </div>
+
+          <div>
+            <label>Item notes / ملاحظات</label>
+            <textarea id="nt-${x.id}" rows="1"
+              placeholder="e.g. No onions"></textarea>
+          </div>
+
+          <button class="add" onclick="addItem('${x.id}')">
+            ＋ Add to Cart
+          </button>
+
+        </div>
+      </div>
+    </article>
+
+    `).join('')
+    : '<div class="empty">No menu items found.</div>';
 }
 
-function renderCart(){
- let count=0,total=0;
- let html="";
+// ADD ITEM
 
- Object.keys(cart).forEach(id=>{
-  const p=menu.find(x=>x.id==id);
-  const qty=cart[id];
-  count+=qty;
-  total+=p.price*qty;
+function addItem(id) {
 
-  html+=`
-   <div class="cart-item">
-    <div>
-     <strong>${arabic?p.ar:p.name}</strong><br>
-     <span class="price">${(p.price*qty).toFixed(2)} SAR</span>
-    </div>
-    <div class="qty">
-     <button onclick="changeQty(${id},-1)">−</button>
-     ${qty}
-     <button onclick="changeQty(${id},1)">+</button>
-    </div>
-   </div>`;
- });
+  let x = allItems().find(a=>a.id===id);
+  let sp = $('sp-'+id).value;
+  let note = $('nt-'+id).value.trim();
 
- document.getElementById("cartItems").innerHTML=
- html||'<div class="empty">Your basket is empty.</div>';
+  let key = id+'|'+sp+'|'+note;
 
- document.getElementById("count").textContent=count;
- document.getElementById("total").textContent=total.toFixed(2)+" SAR";
+  let found = cart.find(a=>a.key===key);
+
+  if(found) {
+    found.qty++;
+  } else {
+    cart.push({
+      ...x,
+      key,
+      sp,
+      note,
+      qty:1
+    });
+  }
+
+  updateCart();
+  toast('Added to cart ✓');
 }
 
-function sendOrder(){
- const ids=Object.keys(cart);
+// CHANGE QUANTITY
 
- if(!ids.length){
-  alert("Please add products to your basket first.");
-  return;
- }
+function changeQty(key,d) {
 
- let total=0;
- let lines=ids.map(id=>{
-  const p=menu.find(x=>x.id==id);
-  const qty=cart[id];
-  total+=p.price*qty;
-  return `${p.name} x ${qty} = ${(p.price*qty).toFixed(2)} SAR`;
- });
+  let a = cart.find(x=>x.key===key);
 
- const note=document.getElementById("note").value;
+  if(!a) return;
 
- const message=
- `MAHA BUFFET ORDER\n\n${lines.join("\n")}\n\nTOTAL: ${total.toFixed(2)} SAR\nSpecial Request: ${note}\nLocation: Airport District`;
+  a.qty += d;
 
- window.open(
-  "https://wa.me/"+PHONE+"?text="+encodeURIComponent(message),
-  "_blank"
- );
+  if(a.qty<=0) {
+    cart = cart.filter(x=>x.key!==key);
+  }
+
+  updateCart();
 }
 
-function changeLanguage(){
- arabic=!arabic;
- document.documentElement.dir=arabic?"rtl":"ltr";
- document.getElementById("langBtn");
- renderMenu();
- renderCart();
+// REMOVE ITEM
+
+function removeItem(key) {
+  cart = cart.filter(x=>x.key!==key);
+  updateCart();
 }
 
-renderCategories();
+// UPDATE CART
+
+function updateCart() {
+
+  let count = cart.reduce((s,x)=>s+x.qty,0);
+
+  let total = cart.reduce(
+    (s,x)=>s+x.qty*x[2],0
+  );
+
+  $('barCount').textContent =
+    `${count} items · ${money(total)}`;
+
+  $('barSub').textContent = count
+    ? 'Tap View Cart to review your order'
+    : 'Your delicious order starts here';
+
+  $('subtotal').textContent = money(total);
+  $('grand').textContent = money(total);
+
+  $('cartItems').innerHTML = cart.length
+    ? cart.map(x=>`
+
+      <div class="cartline">
+
+        <div>
+          <h4>${x[0]} × ${x.qty}</h4>
+
+          <small>
+            ${x[1]}<br>
+            ${x.sp==='Spicy'?'🌶️ Spicy':'Not Spicy'}
+            ${x.note?'<br>Note: '+escapeHtml(x.note):''}
+            <br>
+            ${money(x[2])} each · ${money(x[2]*x.qty)}
+          </small>
+        </div>
+
+        <div class="qty">
+
+          <button onclick="changeQty('${escapeAttr(x.key)}',-1)">−</button>
+
+          <b>${x.qty}</b>
+
+          <button onclick="changeQty('${escapeAttr(x.key)}',1)">+</button>
+
+          <button class="remove"
+            onclick="removeItem('${escapeAttr(x.key)}')">×</button>
+
+        </div>
+
+      </div>
+
+    `).join('')
+    : '<div class="empty">Your cart is empty. Add something delicious!</div>';
+}
+
+// SECURITY HELPERS
+
+function escapeHtml(s) {
+  return s.replace(/[&<>"']/g,c=>({
+    '&':'&amp;',
+    '<':'&lt;',
+    '>':'&gt;',
+    '"':'&quot;',
+    "'":'&#39;'
+  }[c]));
+}
+
+function escapeAttr(s) {
+  return s.replace(/\\/g,'\\\\').replace(/'/g,"\\'");
+}
+
+// OPEN AND CLOSE CART
+
+function openCart() {
+  $('overlay').classList.add('show');
+  updateCart();
+}
+
+function closeCart() {
+  $('overlay').classList.remove('show');
+}
+
+// WHATSAPP ORDER SYSTEM
+
+function sendWhatsApp() {
+
+  if(!cart.length) {
+    toast('Please add items first');
+    return;
+  }
+
+  let name = $('customer').value.trim();
+  let table = $('table').value.trim();
+
+  if(!name || !table) {
+    toast('Please enter your name and table number');
+    (!name ? $('customer') : $('table')).focus();
+    return;
+  }
+
+  let total = cart.reduce(
+    (s,x)=>s+x.qty*x[2],0
+  );
+
+  let lines = [
+    '🍽️ *NEW MAHA BUFFET ORDER*',
+    '',
+    `Customer: ${name}`,
+    `Table: ${table}`,
+    '',
+    '*ORDER ITEMS*'
+  ];
+
+  cart.forEach((x,i)=>{
+
+    lines.push(`${i+1}. ${x[0]} (${x[1]})`);
+
+    lines.push(
+      `Qty: ${x.qty} | ${money(x[2])} each | ${money(x.qty*x[2])}`
+    );
+
+    lines.push(
+      `Spice: ${x.sp==='Spicy'?'Spicy 🌶️':'Not Spicy'}`
+    );
+
+    if(x.note) {
+      lines.push(`Item note: ${x.note}`);
+    }
+
+  });
+
+  let note = $('orderNote').value.trim();
+
+  if(note) {
+    lines.push('',`Order notes: ${note}`);
+  }
+
+  lines.push(
+    '',
+    'Subtotal: '+money(total),
+    'Additional charges: SAR 0.00',
+    '*GRAND TOTAL: '+money(total)+'*',
+    '',
+    'Thank you for choosing MAHA BUFFET!'
+  );
+
+  let url =
+    'https://wa.me/966554586754?text='+
+    encodeURIComponent(lines.join('\n'));
+
+  window.open(url,'_blank');
+}
+
+// NOTIFICATION
+
+let toastTimer;
+
+function toast(s) {
+
+  $('toast').textContent = s;
+
+  $('toast').classList.add('show');
+
+  clearTimeout(toastTimer);
+
+  toastTimer = setTimeout(()=>{
+    $('toast').classList.remove('show');
+  },1700);
+
+}
+
+// INITIALIZE WEBSITE
+
+$('search').addEventListener('input',renderMenu);
+
+renderCats();
 renderMenu();
-renderCart();
+updateCart();
+
 </script>
 </body>
 </html>
