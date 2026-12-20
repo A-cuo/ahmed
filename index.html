@@ -23,10 +23,7 @@ body {
   font-family: Arial, sans-serif;
 }
 
-button, input, textarea, select {
-  font: inherit;
-}
-
+button, input, textarea, select { font: inherit; }
 button { cursor: pointer; }
 
 .hero {
@@ -49,7 +46,6 @@ button { cursor: pointer; }
 }
 
 .hero h1 span { color: var(--orange); }
-
 .hero p { color: #ddd; }
 
 .tag {
@@ -125,9 +121,7 @@ button { cursor: pointer; }
   color: black;
 }
 
-.section-title {
-  margin: 12px 0 16px;
-}
+.section-title { margin: 12px 0 16px; }
 
 .grid {
   display: grid;
@@ -149,12 +143,22 @@ button { cursor: pointer; }
 }
 
 .foodpic {
-  height: 125px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 64px;
+  height: 180px;
+  width: 100%;
+  overflow: hidden;
   background: radial-gradient(circle, #4b260d, #171717);
+}
+
+.foodpic img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform .35s ease;
+}
+
+.item:hover .foodpic img {
+  transform: scale(1.06);
 }
 
 .itembody {
@@ -189,18 +193,14 @@ button { cursor: pointer; }
   white-space: nowrap;
 }
 
-.options {
-  display: grid;
-  gap: 8px;
-}
+.options { display: grid; gap: 8px; }
 
 .options label {
   font-size: 12px;
   color: #aaa;
 }
 
-.options select,
-.options textarea {
+.options select, .options textarea {
   width: 100%;
   background: #0d0d0d;
   border: 1px solid #363636;
@@ -232,6 +232,7 @@ button { cursor: pointer; }
   background: #171717f5;
   border-top: 1px solid #4b2a12;
   padding: 12px 16px;
+  z-index: 5;
 }
 
 .cartbarinner {
@@ -338,8 +339,7 @@ button { cursor: pointer; }
   font-size: 13px;
 }
 
-.field input,
-.field textarea {
+.field input, .field textarea {
   width: 100%;
   padding: 12px;
   background: #0b0b0b;
@@ -406,6 +406,11 @@ button { cursor: pointer; }
   transform: translate(-50%, 0);
 }
 
+.empty {
+  color: #aaa;
+  padding: 20px;
+}
+
 footer {
   text-align: center;
   color: #777;
@@ -439,10 +444,8 @@ footer {
       placeholder="Search menu / ابحث في القائمة">
 
     <div class="lang">
-      <button id="enBtn" class="active"
-        onclick="setLang('en')">EN</button>
-      <button id="arBtn"
-        onclick="setLang('ar')">عربي</button>
+      <button id="enBtn" class="active" onclick="setLang('en')">EN</button>
+      <button id="arBtn" onclick="setLang('ar')">عربي</button>
     </div>
   </div>
 
@@ -467,9 +470,7 @@ footer {
       <strong id="barCount">0 items · SAR 0.00</strong>
       <small id="barSub">Your delicious order starts here</small>
     </div>
-    <button class="viewcart" onclick="openCart()">
-      View Cart →
-    </button>
+    <button class="viewcart" onclick="openCart()">View Cart →</button>
   </div>
 </div>
 
@@ -477,7 +478,6 @@ footer {
   onclick="if(event.target===this)closeCart()">
 
   <section class="drawer">
-
     <div class="drawhead">
       <h2>Your Order / طلبك</h2>
       <button class="close" onclick="closeCart()">×</button>
@@ -506,12 +506,10 @@ footer {
         <span>Subtotal</span>
         <strong id="subtotal">SAR 0.00</strong>
       </div>
-
       <div class="totalrow">
         <span>Additional charges</span>
         <strong>SAR 0.00</strong>
       </div>
-
       <div class="totalrow grand">
         <span>Grand Total</span>
         <strong id="grand">SAR 0.00</strong>
@@ -526,7 +524,6 @@ footer {
       Your order will open in WhatsApp with all details.
       Please press Send in WhatsApp to submit it.
     </p>
-
   </section>
 </div>
 
@@ -534,9 +531,9 @@ footer {
 
 <script>
 
-// ===============================
+// ==================================
 // MAHA BUFFET MENU
-// ===============================
+// ==================================
 
 const menu = [
 
@@ -588,6 +585,79 @@ const menu = [
 ]]
 
 ];
+
+// ==================================
+// FOOD PHOTO ADDRESSES
+// ==================================
+
+const foodImages = {
+
+  burger:
+  "https://images.pexels.com/photos/7963093/pexels-photo-7963093.jpeg?auto=compress&cs=tinysrgb&w=700",
+
+  chickenBurger:
+  "https://images.pexels.com/photos/19737927/pexels-photo-19737927.jpeg?auto=compress&cs=tinysrgb&w=700",
+
+  club:
+  "https://images.pexels.com/photos/28681955/pexels-photo-28681955.jpeg?auto=compress&cs=tinysrgb&w=700",
+
+  sandwich:
+  "https://images.pexels.com/photos/19202829/pexels-photo-19202829.jpeg?auto=compress&cs=tinysrgb&w=700",
+
+  tortilla:
+  "https://images.pexels.com/photos/28442524/pexels-photo-28442524.jpeg?auto=compress&cs=tinysrgb&w=700",
+
+  nuggets:
+  "https://images.pexels.com/photos/20535804/pexels-photo-20535804.jpeg?auto=compress&cs=tinysrgb&w=700",
+
+  fries:
+  "https://images.pexels.com/photos/17321098/pexels-photo-17321098.jpeg?auto=compress&cs=tinysrgb&w=700",
+
+  kinza:
+  "https://laffan.org/cdn/shop/files/KINZA_ICON_60c7cdb8-6b32-4fcf-bec3-684d389bd570.png?v=1732783056",
+
+  drinks:
+  "https://images.pexels.com/photos/96974/pexels-photo-96974.jpeg?auto=compress&cs=tinysrgb&w=700",
+
+  tea:
+  "https://images.pexels.com/photos/1417945/pexels-photo-1417945.jpeg?auto=compress&cs=tinysrgb&w=700"
+};
+
+// Choose a picture for each menu item
+
+function getFoodImage(x) {
+
+  const name = x[0].toLowerCase();
+
+  if (name.includes("tortilla")) return foodImages.tortilla;
+
+  if (name.includes("nugget")) return foodImages.nuggets;
+
+  if (name.includes("club")) return foodImages.club;
+
+  if (x.cat === "Fries") return foodImages.fries;
+
+  if (x.cat === "Drinks") {
+    if (name.includes("kinza")) return foodImages.kinza;
+    if (name.includes("tea")) return foodImages.tea;
+    return foodImages.drinks;
+  }
+
+  if (x.cat === "Meals") {
+    if (name.includes("nugget")) return foodImages.nuggets;
+    if (name.includes("tortilla")) return foodImages.tortilla;
+    if (name.includes("club")) return foodImages.club;
+    return foodImages.sandwich;
+  }
+
+  if (name.includes("chicken") || name.includes("zinger")) {
+    return foodImages.chickenBurger;
+  }
+
+  if (name.includes("beef")) return foodImages.burger;
+
+  return foodImages.sandwich;
+}
 
 let active = 'All';
 let lang = 'en';
@@ -653,7 +723,14 @@ function renderMenu() {
 
     <article class="item">
 
-      <div class="foodpic">${x[3]}</div>
+      <div class="foodpic">
+        <img
+          src="${getFoodImage(x)}"
+          alt="${x[0]}"
+          loading="lazy"
+          onerror="this.onerror=null;this.style.display='none';this.parentElement.style.background='#302014';"
+        >
+      </div>
 
       <div class="itembody">
 
@@ -662,7 +739,6 @@ function renderMenu() {
             <h3>${x[0]}</h3>
             <span class="arabic">${x[1]}</span>
           </div>
-
           <div class="price">${money(x[2])}</div>
         </div>
 
@@ -703,7 +779,6 @@ function addItem(id) {
   let note = $('nt-'+id).value.trim();
 
   let key = id+'|'+sp+'|'+note;
-
   let found = cart.find(a=>a.key===key);
 
   if(found) {
@@ -727,7 +802,6 @@ function addItem(id) {
 function changeQty(key,d) {
 
   let a = cart.find(x=>x.key===key);
-
   if(!a) return;
 
   a.qty += d;
@@ -784,16 +858,11 @@ function updateCart() {
         </div>
 
         <div class="qty">
-
           <button onclick="changeQty('${escapeAttr(x.key)}',-1)">−</button>
-
           <b>${x.qty}</b>
-
           <button onclick="changeQty('${escapeAttr(x.key)}',1)">+</button>
-
           <button class="remove"
             onclick="removeItem('${escapeAttr(x.key)}')">×</button>
-
         </div>
 
       </div>
@@ -865,7 +934,7 @@ function sendWhatsApp() {
     lines.push(`${i+1}. ${x[0]} (${x[1]})`);
 
     lines.push(
-      `Qty: ${x.qty} | ${money(x[2])} each | ${money(x.qty*x[2])}`
+      `Qty: ${x.qty} | ${money(x[2])} each | ${money(x[2]*x.qty)}`
     );
 
     lines.push(
@@ -907,7 +976,6 @@ let toastTimer;
 function toast(s) {
 
   $('toast').textContent = s;
-
   $('toast').classList.add('show');
 
   clearTimeout(toastTimer);
@@ -915,7 +983,6 @@ function toast(s) {
   toastTimer = setTimeout(()=>{
     $('toast').classList.remove('show');
   },1700);
-
 }
 
 // INITIALIZE WEBSITE
@@ -929,3 +996,4 @@ updateCart();
 </script>
 </body>
 </html>
+
